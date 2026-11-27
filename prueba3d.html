@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMPULSO DIGITAL | Aprende computación desde cero</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="prueba3d.css">
+
+  <!-- Three.js: el motor 3D -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="barra">
+    <a class="logo" href="#inicio">Impulso Digital</a>
+    <nav aria-label="Principal">
+      <a href="#cursos">Cursos</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="escena">
+      <canvas id="escena3d" aria-label="Laptop en 3D" role="img"></canvas>
+
+      <div class="hero-texto">
+        <h1>Aprende desde cero.<br>Avanza a tu ritmo.<br>Sube de nivel.</h1>
+        <p>Cursos de computación explicados paso a paso, para que pierdas el miedo al teclado.</p>
+        <a class="boton" href="#cursos">Empezar con Computación básica</a>
+      </div>
+
+      <p class="pista">Baja para ver la pantalla</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="cursos" id="cursos">
+      <h2>Elige por dónde empezar</h2>
+
+      <div class="cursos-grid">
+        <article class="curso curso-principal">
+          <span class="etiqueta etiqueta-activa">Disponible</span>
+          <h3>Computación básica</h3>
+          <p>Enciende el equipo, usa el mouse y el teclado, organiza archivos y carpetas. Sin saber nada previo.</p>
+          <p class="niveles">5 niveles</p>
+          <a class="boton boton-claro" href="#">Empezar el nivel 1</a>
+        </article>
+
+        <article class="curso">
+          <span class="etiqueta">Próximamente</span>
+          <h3>Internet y correo electrónico</h3>
+          <p>Navega con seguridad y crea tu primer correo.</p>
+        </article>
+
+        <article class="curso">
+          <span class="etiqueta">Próximamente</span>
+          <h3>Word y herramientas de oficina</h3>
+          <p>Escribe documentos, hojas de cálculo y presentaciones.</p>
+        </article>
+
+        <article class="curso">
+          <span class="etiqueta">Próximamente</span>
+          <h3>Seguridad digital</h3>
+          <p>Protege tus cuentas, contraseñas y datos personales.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Impulso Digital — aprende a tu ritmo.</p>
+  </footer>
+
+  <script type="module" src="prueba3d.js"></script>
+</body>
+</html>

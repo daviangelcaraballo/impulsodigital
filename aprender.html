@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprender | IMPULSO DIGITAL</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="aprender.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="barra">
+    <a class="logo" href="index.html">IMPULSO DIGITAL</a>
+    <div class="estadisticas" aria-label="Tus estadísticas">
+      <span title="Días seguidos">🔥 <b id="stRacha">0</b></span>
+      <span title="Puntos de experiencia">⭐ <b id="stXp">0</b></span>
+    </div>
+  </header>
+
+  <main class="aprender">
+    <section class="camino" id="camino" aria-label="Ruta de niveles"></section>
+
+    <aside class="lateral-aprender">
+      <div class="tarjeta-impu">
+        <canvas id="mascota3d" aria-label="Impu, el robot de Impulso Digital"></canvas>
+        <p class="globo-impu" id="globoImpu"></p>
+      </div>
+
+      <div class="tarjeta-progreso">
+        <h2>Computación básica</h2>
+        <p class="rango-lateral" id="rangoLateral"></p>
+        <div class="barra-xp"><span id="barraXp"></span></div>
+        <p id="textoProgreso"></p>
+        <button class="reiniciar" id="btnReiniciar" type="button">Reiniciar mi progreso</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Hoja inferior: aparece al tocar un nivel -->
+  <div class="fondo-hoja" id="fondoHoja" hidden></div>
+  <section class="hoja" id="hoja" hidden role="dialog" aria-modal="true" aria-labelledby="hojaTitulo">
+    <p class="hoja-modulo" id="hojaModulo"></p>
+    <h3 id="hojaTitulo"></h3>
+    <p id="hojaTexto"></p>
+    <a class="boton boton-principal boton-ancho" id="hojaBoton" href="aprender.html">EMPEZAR</a>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="progreso-extra.js"></script>
+  <script type="module" src="aprender.js"></script>
+</body>
+</html>
+  <script src="data.js"></script>
+  <script src="cursos-extra.js"></script>
+  <script src="progreso-extra.js"></script>
+  <script type="module" src="aprender.js"></script>

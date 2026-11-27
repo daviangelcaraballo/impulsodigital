@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lección | IMPULSO DIGITAL</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="leccion.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <div class="app" id="app">
+    <header class="top">
+      <button class="cerrar" id="btnSalir" type="button" aria-label="Salir de la lección">✕</button>
+      <div class="progreso-lec" id="progresoLec" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="relleno"></span>
+      </div>
+      <button class="sonido" id="btnSonido" type="button" aria-label="Activar o silenciar sonido">🔊</button>
+      <div class="vidas" id="vidas" aria-label="Vidas">❤️ <b id="nVidas">5</b></div>
+    </header>
+
+    <main class="escenario">
+      <div class="fila-mascota">
+        <div class="mascota-caja"><canvas id="mascota3d" aria-hidden="true"></canvas></div>
+        <div class="globo" id="globo"></div>
+      </div>
+      <div class="opciones" id="opciones"></div>
+    </main>
+
+    <footer class="pie-lec" id="pie">
+      <div class="mensaje-pie" id="mensajePie" aria-live="polite"></div>
+      <button class="boton boton-principal" id="btnAccion" type="button">CONTINUAR</button>
+    </footer>
+  </div>
+
+  <!-- Pantalla final (completado o sin vidas) -->
+  <div class="final" id="final" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="extras.js"></script>
+  <script src="progreso-extra.js"></script>
+  <script type="module" src="leccion.js"></script>
+</body>
+</html>
+  <script src="data.js"></script>
+  <script src="cursos-extra.js"></script>
+  <script src="extras.js"></script>
+  <script src="progreso-extra.js"></script>
+  <script type="module" src="leccion.js"></script>
