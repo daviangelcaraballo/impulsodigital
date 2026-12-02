@@ -66,6 +66,7 @@ h1{letter-spacing:-1px}
 @media(prefers-reduced-motion:reduce){
 *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+body{background:radial-gradient(ellipse at 80% 0%,#173c65,transparent 45%),#060e20}nav,main,footer{max-width:1500px}.hero{min-height:530px}.screen{background:linear-gradient(145deg,#244d79,#09172e);box-shadow:0 35px 80px #000b,0 0 55px #35baff33}.course,.panel{background:linear-gradient(145deg,#182e4b,#0d1b32);box-shadow:0 12px 30px #0004}.course h3{font-size:23px}.path{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.path button{width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 5px 0 #0a567b}.path button:disabled{box-shadow:none}.path button.completed{background:#45d9a3}.metrics{display:flex;gap:20px;flex-wrap:wrap;color:#8ce4ff;font-weight:bold}.course .bar{margin:12px 0}button:focus-visible{outline:3px solid #fff;outline-offset:3px}#lesson input{width:100%;margin-bottom:10px}.robot{font-size:80px;text-align:center;filter:drop-shadow(0 0 20px #4acfff)}body.light .course,body.light .panel{background:#fff}body.light .metrics{color:#075985}
 </style>
 </head>
 
@@ -94,7 +95,7 @@ h1{letter-spacing:-1px}
 <div class="visual" id="visual">
 <div class="screen" id="screen">
 <span class="eyebrow">TU ESPACIO DE APRENDIZAJE</span>
-<h3>Un mundo de oportunidades.</h3>
+<div class="robot" aria-hidden="true">🤖</div><h3>Tu compañero de aprendizaje.</h3>
 <div class="mini">
 <div>⌘<br>Computación</div>
 <div>&lt;/&gt;<br>Programación</div>
@@ -109,7 +110,7 @@ h1{letter-spacing:-1px}
 <section id="progreso" class="panel">
 <span class="tag">TU AVANCE</span>
 <h2 id="rank">Principiante</h2>
-<p id="stats"></p>
+<p id="stats"></p><div class="metrics" id="metrics"></div>
 <div class="bar"><i id="fill"></i></div>
 </section>
 
@@ -157,7 +158,7 @@ IMPULSO DIGITAL — Conectando personas, abriendo oportunidades.
 <p id="content"></p>
 <h3 id="quiz"></h3>
 <div id="answers"></div>
-<p id="feedback" aria-live="polite"></p>
+<p id="feedback" aria-live="polite"></p><button id="tutor" class="secondary">Consultar al tutor IA</button>
 </dialog>
 
 <script>
@@ -220,6 +221,10 @@ const data = [
 
 ];
 
+data.push(["Inglés","Comunicación desde cero",[
+["Saludos","Hello significa hola.","¿Cómo se dice hola?","Hello","Goodbye"],["Presentación","My name is significa me llamo.","¿Cómo dices me llamo?","My name is","Good night"],["Gracias","Thank you significa gracias.","¿Cómo agradeces?","Thank you","Sorry"],["Casa","Home significa hogar.","¿Qué significa home?","Hogar","Trabajo"],["Preguntas","Where pregunta por un lugar.","¿Qué palabra pregunta dónde?","Where","Who"]]],["Matemáticas","Practica operaciones básicas",[
+["Suma","Sumar reúne cantidades.","¿Cuánto es 7 + 5?","12","13"],["Resta","Restar quita cantidades.","¿Cuánto es 15 - 6?","9","8"],["Multiplicación","Multiplicar repite una cantidad.","¿Cuánto es 4 × 6?","24","20"],["División","Dividir reparte en partes iguales.","¿Cuánto es 20 ÷ 4?","5","4"],["Fracciones","Una mitad equivale a 1/2.","¿Qué fracción es una mitad?","1/2","1/3"]]],["Inteligencia artificial","Aprende a utilizar IA responsablemente",[
+["Concepto","La IA realiza tareas que requieren capacidades como reconocer patrones.","¿Qué puede hacer una IA?","Reconocer patrones","Garantizar siempre la verdad"],["Prompts","Un prompt es una instrucción para la IA.","¿Qué es un prompt?","Una instrucción","Un cable"],["Verificación","Las respuestas de IA pueden contener errores.","¿Qué debes hacer con información importante?","Verificarla","Creerla siempre"],["Privacidad","No compartas secretos con asistentes.","¿Qué debes evitar compartir?","Contraseñas","Preguntas generales"],["Uso responsable","La IA apoya el aprendizaje sin sustituir tu criterio.","¿Cómo conviene usarla?","Como apoyo","Sin pensar"]]]);
 const $ = id => document.getElementById(id);
 
 let done = [];
@@ -229,6 +234,11 @@ const saved = JSON.parse(localStorage.getItem("impulso-progress") || "[]");
 if(Array.isArray(saved)) done = saved;
 } catch {}
 
+done=[...new Set(done)].filter(k=>typeof k==="string"&&data.some((c,i)=>c[2].some((_,j)=>k===i+":"+j)));
+let streak=0,lastDay="";
+try{const st=JSON.parse(localStorage.getItem("impulso-streak")||"{}");streak=Number(st.count)||0;lastDay=st.day||""}catch{}
+function dayKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function recordDay(){const now=new Date(),prev=new Date();prev.setDate(prev.getDate()-1);if(lastDay!==dayKey(now)){streak=lastDay===dayKey(prev)?streak+1:1;lastDay=dayKey(now);try{localStorage.setItem("impulso-streak",JSON.stringify({count:streak,day:lastDay}))}catch{}}}
 const total = data.reduce((s,c)=>s+c[2].length,0);
 
 function render(){
@@ -243,6 +253,8 @@ $("rank").textContent = done.length===total
 ? "Explorador digital"
 : "Principiante";
 
+const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+$("metrics").textContent="⭐ "+done.length*100+" XP   ·   🔥 "+([dayKey(new Date()),dayKey(yesterday)].includes(lastDay)?streak:0)+" días de racha   ·   🏆 "+data.filter((c,i)=>c[2].every((_,j)=>done.includes(i+":"+j))).length+" medallas";
 $("courses").replaceChildren();
 
 data.forEach((c,i)=>{
@@ -266,7 +278,9 @@ let j = c[2].findIndex((_,j)=>!done.includes(i+":"+j));
 openLesson(i,j<0?0:j);
 };
 
-el.append(b);
+const path=document.createElement("div");path.className="path";
+c[2].forEach((l,j)=>{const n=document.createElement("button");const completed=done.includes(i+":"+j);n.textContent=completed?"✓":j+1;n.title=l[0];n.setAttribute("aria-label",l[0]);n.disabled=!completed&&j>0&&!done.includes(i+":"+(j-1));if(completed)n.classList.add("completed");n.onclick=()=>openLesson(i,j);path.append(n)});el.append(path,b);
+if(n===c[2].length){const cert=document.createElement("button");cert.className="secondary";cert.textContent="Certificado";cert.onclick=()=>{const a=document.createElement("a");const url=URL.createObjectURL(new Blob(["IMPULSO DIGITAL\nConstancia educativa no oficial\nCurso completado: "+c[0]+"\nFecha: "+new Date().toLocaleDateString("es-CO")],{type:"text/plain"}));a.href=url;a.download="constancia.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};el.append(cert)}
 $("courses").append(el);
 
 });
@@ -274,66 +288,19 @@ $("courses").append(el);
 }
 
 function openLesson(i,j){
-
-let l = data[i][2][j];
-
-$("lessonTitle").textContent = "Nivel "+(j+1)+" · "+l[0];
-$("content").textContent = l[1];
-$("quiz").textContent = l[2];
-$("feedback").textContent = "";
-$("answers").replaceChildren();
-
-[3,4].sort(()=>Math.random()-.5).forEach(k=>{
-
-let b = document.createElement("button");
-b.className = "secondary";
-b.textContent = l[k];
-
-b.onclick = ()=>{
-
-if(k!==3){
-$("feedback").textContent = "Inténtalo de nuevo.";
-return;
+const l=data[i][2][j];let step=0,lives=3;
+$("lessonTitle").textContent="Nivel "+(j+1)+" · "+l[0];
+$("tutor").onclick=()=>{$("lesson").close();$("question").value=("Explícame "+l[0]+" del curso "+data[i][0]+" con ejemplos y un ejercicio nuevo.").slice(0,2000);$("ayuda").scrollIntoView();$("question").focus()};
+function show(){
+$("content").textContent=l[1]+" · "+"❤️".repeat(lives)+" · "+(step+1)+"/3";
+$("feedback").textContent="";$("answers").replaceChildren();
+$("quiz").textContent=step===0?l[2]:step===1?"Verdadero o falso: "+l[4]+" es la respuesta correcta a la pregunta anterior.":"Escribe la respuesta correcta: "+l[2];
+function check(ok){if(!ok){lives--;if(!lives){$("content").textContent="Sin vidas";$("feedback").textContent="Repasa la explicación e inténtalo otra vez.";$("answers").replaceChildren();const b=document.createElement("button");b.textContent="Reintentar";b.onclick=()=>openLesson(i,j);$("answers").append(b)}else{$("content").textContent=l[1]+" · "+"❤️".repeat(lives);$("feedback").textContent="Intenta de nuevo."}return}
+step++;if(step<3){show();return}
+if(!done.includes(i+":"+j))done.push(i+":"+j);recordDay();try{localStorage.setItem("impulso-progress",JSON.stringify(done))}catch{}render();$("feedback").textContent="¡Nivel completado! +100 XP si es tu primera vez.";$("answers").replaceChildren();const next=document.createElement("button");next.textContent=j+1<data[i][2].length?"Siguiente nivel":"Volver a cursos";next.onclick=()=>j+1<data[i][2].length?openLesson(i,j+1):$("lesson").close();$("answers").append(next)}
+if(step<2){const opts=step===0?[l[3],l[4]]:["Verdadero","Falso"];if(Math.random()<.5)opts.reverse();opts.forEach(v=>{const b=document.createElement("button");b.className="secondary";b.textContent=v;b.onclick=()=>check(v===(step===0?l[3]:"Falso"));$("answers").append(b)})}else{const form=document.createElement("form"),input=document.createElement("input"),b=document.createElement("button");input.required=true;input.placeholder="Tu respuesta";input.setAttribute("aria-label","Tu respuesta");b.textContent="Comprobar";form.append(input,b);form.onsubmit=e=>{e.preventDefault();const norm=x=>x.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");check(norm(input.value)===norm(l[3]))};$("answers").append(form)}
+}show();if(!$("lesson").open)$("lesson").showModal();
 }
-
-if(!done.includes(i+":"+j)){
-done.push(i+":"+j);
-}
-
-try{
-localStorage.setItem("impulso-progress",JSON.stringify(done));
-}catch{}
-
-render();
-
-$("feedback").textContent = "¡Correcto! Nivel completado.";
-
-$("answers").replaceChildren();
-
-let next = document.createElement("button");
-
-next.textContent = j+1<data[i][2].length
-? "Siguiente nivel"
-: "Volver a cursos";
-
-next.onclick = ()=>j+1<data[i][2].length
-? openLesson(i,j+1)
-: $("lesson").close();
-
-$("answers").append(next);
-
-};
-
-$("answers").append(b);
-
-});
-
-if(!$("lesson").open){
-$("lesson").showModal();
-}
-
-}
-
 $("close").onclick = ()=>$("lesson").close();
 
 $("theme").onclick = ()=>document.body.classList.toggle("light");
