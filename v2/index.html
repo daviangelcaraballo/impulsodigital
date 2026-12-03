@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulso Digital | Aprende a tu ritmo</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#081329;color:#edf5ff;font:16px system-ui}
+nav,main,footer{max-width:1200px;margin:auto;padding:24px 5%}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav a{color:#b9cce9;text-decoration:none;margin:0 9px}
+.logo{letter-spacing:2px;color:#7edbff}
+button,.cta{display:inline-block;border:0;border-radius:10px;padding:13px 20px;background:#78d8ff;color:#08203b;font-weight:750;cursor:pointer;text-decoration:none}
+button.secondary{background:#203655;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:480px;gap:30px}
+h1{font-size:clamp(42px,6vw,78px);line-height:1.04;letter-spacing:-3px;margin:18px 0}
+h1 span{color:#7edbff}
+p{color:#b8cbe6;line-height:1.7}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#7edbff}
+.visual{perspective:900px;min-height:340px;display:grid;place-items:center;background:radial-gradient(ellipse,#174a77,transparent 70%);touch-action:pan-y}
+.screen{width:90%;border:8px solid #456487;border-radius:18px;background:linear-gradient(145deg,#102e56,#08162b);padding:24px;box-shadow:0 30px 55px #0008;transform:rotateY(-20deg) rotateX(12deg);transition:transform .15s;color:#edf5ff}
+.screen h3{font-size:25px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini div,.panel,.course{background:#122542;border:1px solid #2a4567;border-radius:16px;padding:20px}
+.bar{height:9px;background:#233c5b;border-radius:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:#74dcff;width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.course{transition:transform .2s}
+.course:hover{transform:translateY(-5px)}
+section{margin:55px 0}
+h2{font-size:32px}
+.tag{color:#7edbff;font-size:13px}
+dialog{background:#102440;color:#fff;border:1px solid #456487;border-radius:20px;width:min(600px,94vw);padding:25px}
+dialog::backdrop{background:#000b}
+#answers button{display:block;width:100%;margin:10px 0;text-align:left}
+input{background:#08172c;color:white;border:1px solid #456487;border-radius:8px;padding:12px;flex:1;min-width:0}
+footer{border-top:1px solid #2a4567;color:#9fb5d2}
+body.light{background:#eef5ff;color:#102440}
+body.light p,body.light nav a{color:#364e70}
+body.light .panel,body.light .course{background:white}
+body.light .tag,body.light .eyebrow,body.light .logo{color:#08699e}
+#reply{max-height:480px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px 0}
+.bubble{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px 18px;border-radius:15px;max-width:90%;background:#18375c;color:#edf5ff}
+.bubble.user{align-self:flex-end;background:#1762bb}
+.bubble.ai{align-self:flex-start}
+.bubble p{color:inherit!important;margin:5px 0}
+.bubble h4{margin:8px 0;font-size:19px}
+.bubble pre{overflow:auto;background:#08172c;padding:12px;border-radius:8px;white-space:pre-wrap}
+.copy{font-size:12px;padding:6px 10px;margin-top:8px}
+.chattools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.thinking{animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+#chat{display:flex;gap:8px;flex-wrap:wrap}
+#verification{max-width:100%;overflow:auto;margin-top:12px}
+@media(max-width:700px){
+.hero{grid-template-columns:1fr}
+.visual{min-height:250px}
+.screen{transform:none}
+h1{letter-spacing:-1px}
+}
+@media(prefers-reduced-motion:reduce){
+*{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+body{background:radial-gradient(ellipse at 80% 0%,#173c65,transparent 45%),#060e20}nav,main,footer{max-width:1500px}.hero{min-height:530px}.screen{background:linear-gradient(145deg,#244d79,#09172e);box-shadow:0 35px 80px #000b,0 0 55px #35baff33}.course,.panel{background:linear-gradient(145deg,#182e4b,#0d1b32);box-shadow:0 12px 30px #0004}.course h3{font-size:23px}.path{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.path button{width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 5px 0 #0a567b}.path button:disabled{box-shadow:none}.path button.completed{background:#45d9a3}.metrics{display:flex;gap:20px;flex-wrap:wrap;color:#8ce4ff;font-weight:bold}.course .bar{margin:12px 0}button:focus-visible{outline:3px solid #fff;outline-offset:3px}#lesson input{width:100%;margin-bottom:10px}.robot{font-size:80px;text-align:center;filter:drop-shadow(0 0 20px #4acfff)}body.light .course,body.light .panel{background:#fff}body.light .metrics{color:#075985}
+/* Dashboard visual redesign */
+:root{color-scheme:dark}body{background:#060d1c;color:#edf6ff;font-family:system-ui,sans-serif}nav{position:fixed;inset:0 auto 0 0;width:225px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:32px 20px;background:linear-gradient(165deg,#14243e,#091222 65%);border-right:1px solid #263b59;z-index:10;gap:50px}nav .logo{font-size:17px;line-height:1.3;letter-spacing:2px;display:block;padding:0 8px}.brandmark{float:left;font-size:36px;margin-right:12px;color:#55dcff;text-shadow:0 0 20px #00baff}nav>div{display:grid;gap:10px}nav a{display:block;margin:0;padding:15px 12px;border-radius:12px;font-size:14px}nav a:hover,nav a:focus{background:#1c3658;color:#8de8ff}nav #theme{margin-top:20px}main,footer{margin-left:225px;max-width:none;padding:24px 4%}.topline{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:1.4px;color:#8298b9}.online{color:#67d9d2}.hero{margin:24px 0;min-height:360px;padding:36px;border:1px solid #345a80;border-radius:26px;background:radial-gradient(ellipse at 80% 45%,#174a79 0%,transparent 55%),linear-gradient(125deg,#162b49,#0a162a);overflow:hidden;box-shadow:0 25px 60px #0005}.hero h1{font-size:clamp(34px,4.5vw,65px);letter-spacing:-2px}.hero h1 span{background:linear-gradient(90deg,#9defff,#539aff);background-clip:text;color:transparent}.visual{min-height:0;background:none}.screen{width:100%;border:0;background:none;box-shadow:none;padding:0;transform:none}.screen svg{display:block;width:100%;max-height:350px;overflow:visible}.floatbot{animation:floatbot 5s ease-in-out infinite}@keyframes floatbot{50%{transform:translateY(-12px)}}.botlabel{text-align:center;font-size:12px;letter-spacing:3px;color:#b8eaff}.botlabel span{color:#63f5cb}.botlabel small{display:block;letter-spacing:0;color:#9ab2d3;margin-top:6px}.cta,button:not(.secondary){background:linear-gradient(135deg,#8ceaff,#3899f5);box-shadow:0 5px 18px #168fff30}.panel,.course{border:1px solid #2a4566;background:linear-gradient(145deg,#152943,#0b182c);border-radius:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.course{position:relative;overflow:hidden;padding:25px}.course:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#36d8ff,transparent)}.course h3{margin:14px 0;font-size:25px}.course p{font-size:14px}.course .path{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:18px 10px;padding:18px 0;background:radial-gradient(ellipse,#1c416655,transparent)}.path button{width:48px;height:43px;border-radius:14px;background:linear-gradient(150deg,#9beaff,#3679cb);box-shadow:0 7px 0 #164575,0 10px 16px #0008;justify-self:center;transform:perspective(200px) rotateX(12deg)}.path button:disabled{background:#22334e;color:#a0b0c7;opacity:.6;box-shadow:0 5px 0 #101b30}.path button.completed{background:linear-gradient(135deg,#a3ffda,#22bd94);box-shadow:0 6px 0 #17644f}.metrics{padding:16px 0;font-size:18px}.bar{height:12px}.bar i{background:linear-gradient(90deg,#2a91ff,#73f1ff);box-shadow:0 0 15px #57dfff}#ayuda{padding:30px}#reply{min-height:240px;background:#071325;border-radius:18px;padding:20px}.bubble{border:1px solid #30577b}.bubble.ai{background:#172e4c}#chat{margin-top:18px}#question{padding:18px}dialog{border-radius:26px;background:linear-gradient(150deg,#183453,#0b172a);box-shadow:0 0 70px #268cff33}body.light nav{background:#e3edf9}body.light .hero{background:#d9e9fb}body.light .hero h1 span{color:#1764a0}body.light .botlabel{color:#1764a0}body.light .topline{color:#385779}@media(max-width:1000px){nav{width:175px;padding:24px 12px}main,footer{margin-left:175px}.hero{padding:24px}.grid{grid-template-columns:1fr}}@media(max-width:700px){nav{position:sticky;top:0;width:100%;padding:12px;gap:8px;flex-direction:row;align-items:center;overflow:auto}nav .logo{font-size:11px;min-width:105px}.brandmark{font-size:20px}nav>div{display:flex;align-items:center;gap:4px}nav a{white-space:nowrap;padding:10px 6px;font-size:12px}nav #theme{margin:0}main,footer{margin-left:0;padding:18px}.hero{grid-template-columns:1fr;min-height:0}.screen svg{max-height:230px}.topline{font-size:9px}.course{padding:18px}}@media(prefers-reduced-motion:reduce){.floatbot{animation:none}}
+.worldmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 12px;padding:30px 12px;background:radial-gradient(ellipse at center,#142b58,#050c20 75%);border:1px solid #29466b;border-radius:25px;margin:24px 0 40px;position:relative}.worldmap .world{position:relative;background:none!important;box-shadow:none!important;color:#edf5ff;padding:12px 4px;display:flex;align-items:center;flex-direction:column;gap:8px;min-width:0}.world:after{content:"";position:absolute;left:85%;top:75px;width:30%;height:3px;background:repeating-linear-gradient(90deg,var(--glow) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 5px var(--glow));pointer-events:none}.world:nth-child(3n):after,.world:last-child:after{display:none}.island{display:block;width:min(160px,90%);height:125px;position:relative;filter:drop-shadow(0 10px 12px #000a);transition:transform .3s}.world:hover .island{transform:translateY(-8px)}.terrain{position:absolute;inset:46px 0 0;background:linear-gradient(140deg,#324b70,#101c36 60%,#060b18);clip-path:polygon(0 25%,24% 0,76% 0,100% 25%,83% 68%,51% 100%,18% 69%);border-top:4px solid var(--glow);z-index:0}.island:before{content:"";position:absolute;inset:40px 0 35px;border-radius:50%;background:radial-gradient(ellipse,var(--glow),#183052 65%);box-shadow:0 0 22px var(--glow);z-index:1}.monument{position:absolute;z-index:3;left:35%;top:12px;width:48%;height:57px;display:grid;place-items:center;font-size:28px;color:var(--glow);background:linear-gradient(145deg,#233e65,#07142b);border:3px solid var(--glow);border-radius:10px;box-shadow:0 0 20px var(--glow),6px 6px 0 #10213c;transform:rotate(-7deg)}.tower{position:absolute;z-index:2;left:15%;top:20px;width:20%;height:52px;background:linear-gradient(90deg,#11213a,#52769c,#172c49);clip-path:polygon(50% 0,100% 35%,100% 100%,0 100%,0 35%)}.world small{color:#b3c9e8;font-size:11px}.world strong{font-size:14px}.course.selected{outline:3px solid #6ae5ff}body.light .worldmap{background:#122343}@media(max-width:700px){.worldmap{grid-template-columns:repeat(2,minmax(0,1fr))}.world:nth-child(3n):after{display:block}.world:nth-child(2n):after,.world:last-child:after{display:none}}</style>
+</head>
+
+<body>
+
+<nav>
+<strong class="logo"><span class="brandmark">◈</span> IMPULSO<br> DIGITAL</strong>
+<div>
+<a href="#inicio">⌂　Inicio</a><a href="#cursos">▦　Cursos</a>
+<a href="#progreso">◷　Progreso</a>
+<a href="#ayuda">✧　Asistente IA</a>
+<button class="secondary" id="theme">◐</button>
+</div>
+</nav>
+
+<main id="inicio"><header class="topline"><span>PLATAFORMA DE APRENDIZAJE / INICIO</span><span class="online">●　Espacio educativo</span></header>
+
+<section class="hero">
+<div>
+<div class="eyebrow">PROYECTO PIA · EDUCACIÓN DIGITAL</div>
+<h1>Aprende desde cero.<br><span>Impulsa tu futuro.</span></h1>
+<p>Conectando personas, abriendo oportunidades. Desarrolla habilidades digitales a tu ritmo y pon en práctica lo aprendido.</p>
+<a class="cta" href="#cursos">Comenzar a aprender →</a>
+</div>
+
+<div class="visual" id="visual">
+<div class="screen" id="screen"><svg viewBox="0 0 500 400" role="img" aria-label="Robot educativo tridimensional ilustrado"><defs><linearGradient id="shell" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b7d8ef"/><stop offset=".72" stop-color="#456a96"/><stop offset="1" stop-color="#142a50"/></linearGradient><radialGradient id="visor"><stop stop-color="#183d64"/><stop offset="1" stop-color="#020b1c"/></radialGradient><radialGradient id="halo"><stop stop-color="#25baff" stop-opacity=".5"/><stop offset="1" stop-color="#25baff" stop-opacity="0"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5"/></filter></defs><ellipse cx="250" cy="185" rx="245" ry="185" fill="url(#halo)"/><g fill="none" stroke="#4cbbff" opacity=".4"><ellipse cx="250" cy="340" rx="175" ry="36"/><ellipse cx="250" cy="340" rx="130" ry="25"/><ellipse cx="250" cy="340" rx="85" ry="14"/></g><ellipse cx="250" cy="335" rx="110" ry="20" fill="#00baff" opacity=".25" filter="url(#glow)"/><g class="floatbot"><path d="M175 235 Q125 235 132 285 Q145 308 177 273M325 235 Q375 235 368 285 Q355 308 323 273" fill="url(#shell)" stroke="#8cbce4" stroke-width="2"/><path d="M183 222 Q250 200 317 222 L304 286 Q250 333 196 286Z" fill="url(#shell)"/><circle cx="250" cy="263" r="22" fill="#102c51"/><circle cx="250" cy="263" r="12" fill="#6eeaff"/><rect x="115" y="108" width="35" height="76" rx="17" fill="url(#shell)"/><rect x="350" y="108" width="35" height="76" rx="17" fill="url(#shell)"/><rect x="136" y="55" width="228" height="174" rx="76" fill="url(#shell)" stroke="#d2eaff" stroke-width="2"/><rect x="155" y="82" width="190" height="119" rx="49" fill="url(#visor)" stroke="#4678a9" stroke-width="3"/><path d="M179 100 Q250 77 320 101" fill="none" stroke="#b8e9ff" opacity=".35" stroke-width="4"/><g fill="#68eaff"><rect x="192" y="119" width="35" height="37" rx="16" filter="url(#glow)"/><rect x="273" y="119" width="35" height="37" rx="16" filter="url(#glow)"/><rect x="195" y="122" width="29" height="31" rx="14"/><rect x="276" y="122" width="29" height="31" rx="14"/></g><path d="M235 169 Q250 182 265 169" fill="none" stroke="#7ceaff" stroke-width="4" stroke-linecap="round"/><path d="M250 55V33" stroke="#b8ddff" stroke-width="7"/><circle cx="250" cy="28" r="10" fill="#6deaff"/></g></svg><div class="botlabel"><span>●</span> IMPULSO AI <small>Tu compañero digital</small></div></div></div></section>
+
+<section id="progreso" class="panel">
+<span class="tag">TU AVANCE</span>
+<h2 id="rank">Principiante</h2>
+<p id="stats"></p><div class="metrics" id="metrics"></div>
+<div class="bar"><i id="fill"></i></div>
+</section>
+
+<section id="cursos">
+<div class="eyebrow">APRENDE A TU RITMO</div>
+<h2>Explora los cursos</h2>
+<p>Selecciona un mundo para explorar sus misiones. Cada nivel completado desbloquea el siguiente.</p><div id="worldmap" class="worldmap"></div><div class="grid" id="courses"></div>
+</section>
+
+<section id="ayuda" class="panel">
+
+<h2>✦ Impulso IA</h2>
+
+<p>Tu asistente inteligente de aprendizaje. Aprende computación, programación, inglés y tecnología con Gemini.</p>
+
+<div class="chattools">
+<button type="button" class="secondary" id="newChat">
+＋ Nueva conversación
+</button>
+</div>
+
+<p>El historial se guarda en este navegador. Los mensajes recientes se envían a Google para mantener el contexto. No compartas contraseñas ni datos personales.</p>
+
+<div id="reply" role="log" aria-live="polite"></div>
+
+<form id="chat">
+<input id="question" maxlength="2000" placeholder="¿Qué quieres aprender hoy?" aria-label="Pregunta para Impulso IA" required>
+<button disabled>Preguntar</button>
+</form>
+
+<div id="verification"></div>
+<p id="verifyStatus">Cargando verificación de seguridad...</p>
+
+</section>
+</main>
+
+<footer>
+IMPULSO DIGITAL — Conectando personas, abriendo oportunidades.
+· Prototipo educativo PIA
+</footer>
+
+<dialog id="lesson">
+<button class="secondary" id="close">Cerrar ×</button>
+<h2 id="lessonTitle"></h2>
+<p id="content"></p>
+<h3 id="quiz"></h3>
+<div id="answers"></div>
+<p id="feedback" aria-live="polite"></p><button id="tutor" class="secondary">Consultar al tutor IA</button>
+</dialog>
+
+<script>
+
+const data = [
+
+["Computación básica","15 niveles para comenzar desde cero",[
+
+["El computador","Un computador procesa información mediante hardware y software.","¿Qué es hardware?","Los componentes físicos","Los programas"],
+
+["El teclado","El teclado permite introducir texto y comandos.","¿Qué permite escribir?","El teclado","El monitor"],
+
+["El ratón","Sirve para apuntar y seleccionar objetos.","¿Qué permite seleccionar?","El ratón","El altavoz"],
+
+["Archivos","Un archivo almacena información.","¿Qué almacena un archivo?","Información","Electricidad"],
+
+["Carpetas","Las carpetas organizan archivos.","¿Para qué sirven?","Organizar archivos","Aumentar la RAM"],
+
+["Sistema operativo","Gestiona el equipo y sus aplicaciones.","¿Cuál es un sistema operativo?","Windows","Un teclado"],
+
+["Escritorio","Es el espacio principal de trabajo.","¿Dónde puedes poner accesos directos?","Escritorio","Cable USB"],
+
+["Copiar y pegar","Ctrl+C copia y Ctrl+V pega.","¿Qué pega?","Ctrl+V","Ctrl+C"],
+
+["Guardar","Guardar conserva cambios en un archivo.","¿Qué conserva tus cambios?","Guardar","Cerrar sin guardar"],
+
+["USB","Una memoria USB puede transportar archivos.","¿Qué puedes transportar?","Archivos","La pantalla"],
+
+["Navegador","Permite visitar sitios web.","¿Cuál es un navegador?","Firefox","Calculadora"],
+
+["Búsqueda","Usa palabras clave precisas para buscar información.","¿Qué ayuda a buscar?","Palabras clave","Apagar el equipo"],
+
+["Correo","Permite enviar mensajes electrónicos.","¿Qué necesitas para enviar correo?","Una dirección de destino","Un archivo obligatorio"],
+
+["Contraseñas","Usa claves largas y únicas.","¿Cuál es mejor?","Una clave larga y única","123456"],
+
+["Copias de seguridad","Una copia permite recuperar información perdida.","¿Qué ayuda a recuperar archivos?","Una copia de seguridad","Borrar todo"]
+
+]],
+
+["Programación","Introducción a la lógica y al código",[
+
+["Algoritmos","Un algoritmo es una secuencia de pasos.","¿Qué es un algoritmo?","Una secuencia de pasos","Un monitor"],
+
+["Variables","Una variable guarda un valor.","¿Qué guarda un valor?","Una variable","Una pantalla"],
+
+["Condiciones","Una condición permite elegir entre acciones.","¿Qué permite decidir?","Una condición","Un cable"]
+
+]],
+
+["Internet seguro","Protege tu información personal",[
+
+["Phishing","Los mensajes fraudulentos intentan robar datos.","¿Qué hacer ante un enlace sospechoso?","Verificar antes de abrir","Entregar mi contraseña"],
+
+["Privacidad","Evita publicar datos personales innecesarios.","¿Qué conviene proteger?","Datos personales","Solo el fondo de pantalla"],
+
+["Verificación","La autenticación en dos pasos añade protección.","¿Qué mejora la seguridad?","Autenticación en dos pasos","Reutilizar claves"]
+
+]]
+
+];
+
+data.push(["Inglés","Comunicación desde cero",[
+["Saludos","Hello significa hola.","¿Cómo se dice hola?","Hello","Goodbye"],["Presentación","My name is significa me llamo.","¿Cómo dices me llamo?","My name is","Good night"],["Gracias","Thank you significa gracias.","¿Cómo agradeces?","Thank you","Sorry"],["Casa","Home significa hogar.","¿Qué significa home?","Hogar","Trabajo"],["Preguntas","Where pregunta por un lugar.","¿Qué palabra pregunta dónde?","Where","Who"]]],["Matemáticas","Practica operaciones básicas",[
+["Suma","Sumar reúne cantidades.","¿Cuánto es 7 + 5?","12","13"],["Resta","Restar quita cantidades.","¿Cuánto es 15 - 6?","9","8"],["Multiplicación","Multiplicar repite una cantidad.","¿Cuánto es 4 × 6?","24","20"],["División","Dividir reparte en partes iguales.","¿Cuánto es 20 ÷ 4?","5","4"],["Fracciones","Una mitad equivale a 1/2.","¿Qué fracción es una mitad?","1/2","1/3"]]],["Inteligencia artificial","Aprende a utilizar IA responsablemente",[
+["Concepto","La IA realiza tareas que requieren capacidades como reconocer patrones.","¿Qué puede hacer una IA?","Reconocer patrones","Garantizar siempre la verdad"],["Prompts","Un prompt es una instrucción para la IA.","¿Qué es un prompt?","Una instrucción","Un cable"],["Verificación","Las respuestas de IA pueden contener errores.","¿Qué debes hacer con información importante?","Verificarla","Creerla siempre"],["Privacidad","No compartas secretos con asistentes.","¿Qué debes evitar compartir?","Contraseñas","Preguntas generales"],["Uso responsable","La IA apoya el aprendizaje sin sustituir tu criterio.","¿Cómo conviene usarla?","Como apoyo","Sin pensar"]]]);
+data.push(["Diseño digital","Fundamentos visuales",[["Color","El contraste mejora la legibilidad.","¿Qué mejora la legibilidad?","Contraste","Ruido"],["Tipografía","La tipografía organiza el texto.","¿Qué organiza el texto visualmente?","Tipografía","Volumen"],["Composición","La jerarquía destaca lo importante.","¿Qué destaca lo importante?","Jerarquía","Desorden"]]],["Excel","Hojas de cálculo",[["Celdas","Una celda es la intersección de fila y columna.","¿Dónde se introduce un dato?","Celda","Altavoz"],["Fórmulas","Una fórmula comienza con el signo igual.","¿Con qué signo comienza una fórmula?","=","?"],["Suma","SUMA agrega valores de un rango.","¿Qué función agrega valores?","SUMA","TEXTO"]]],["Desarrollo web","Construye sitios web",[["HTML","HTML estructura una página.","¿Qué estructura una página?","HTML","USB"],["CSS","CSS define la presentación.","¿Qué define los estilos?","CSS","HTML"],["JavaScript","JavaScript permite interactividad.","¿Qué permite programar interacciones?","JavaScript","JPEG"]]],["Finanzas personales","Organiza tus recursos",[["Presupuesto","Un presupuesto planifica ingresos y gastos.","¿Qué permite planificar gastos?","Presupuesto","Contraseña"],["Ahorro","Ahorrar reserva recursos para el futuro.","¿Qué reserva dinero para el futuro?","Ahorro","Deuda"],["Interés","El interés es un costo o rendimiento del dinero.","¿Qué puede ser el costo de un préstamo?","Interés","Saldo inicial"]]]);
+const $ = id => document.getElementById(id);
+
+let done = [];
+
+try {
+const saved = JSON.parse(localStorage.getItem("impulso-progress") || "[]");
+if(Array.isArray(saved)) done = saved;
+} catch {}
+
+done=[...new Set(done)].filter(k=>typeof k==="string"&&data.some((c,i)=>c[2].some((_,j)=>k===i+":"+j)));
+let streak=0,lastDay="";
+try{const st=JSON.parse(localStorage.getItem("impulso-streak")||"{}");streak=Number(st.count)||0;lastDay=st.day||""}catch{}
+function dayKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function recordDay(){const now=new Date(),prev=new Date();prev.setDate(prev.getDate()-1);if(lastDay!==dayKey(now)){streak=lastDay===dayKey(prev)?streak+1:1;lastDay=dayKey(now);try{localStorage.setItem("impulso-streak",JSON.stringify({count:streak,day:lastDay}))}catch{}}}
+const total = data.reduce((s,c)=>s+c[2].length,0);
+
+function render(){
+
+$("stats").textContent = done.length+" de "+total+" niveles completados";
+
+$("fill").style.width = 100*done.length/total+"%";
+
+$("rank").textContent = done.length===total
+? "Experto digital"
+: done.length>=8
+? "Explorador digital"
+: "Principiante";
+
+const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+$("metrics").textContent="⭐ "+done.length*100+" XP   ·   🔥 "+([dayKey(new Date()),dayKey(yesterday)].includes(lastDay)?streak:0)+" días de racha   ·   🏆 "+data.filter((c,i)=>c[2].every((_,j)=>done.includes(i+":"+j))).length+" medallas";
+$("courses").replaceChildren();$("worldmap").replaceChildren();
+
+data.forEach((c,i)=>{
+
+let el = document.createElement("article");
+el.className = "course";el.id="world-"+i;
+
+let n = c[2].filter((_,j)=>done.includes(i+":"+j)).length;
+
+el.innerHTML =
+'<span class="tag">'+n+'/'+c[2].length+' niveles</span>'+
+'<h3>'+c[0]+'</h3>'+
+'<p>'+c[1]+'</p>';
+
+let b = document.createElement("button");
+
+b.textContent = n===c[2].length ? "Repasar" : "Continuar";
+
+b.onclick = ()=>{
+let j = c[2].findIndex((_,j)=>!done.includes(i+":"+j));
+openLesson(i,j<0?0:j);
+};
+
+const path=document.createElement("div");path.className="path";
+c[2].forEach((l,j)=>{const n=document.createElement("button");const completed=done.includes(i+":"+j);n.textContent=completed?"✓":j+1;n.title=l[0];n.setAttribute("aria-label",l[0]);n.disabled=!completed&&j>0&&!done.includes(i+":"+(j-1));if(completed)n.classList.add("completed");n.onclick=()=>openLesson(i,j);path.append(n)});el.append(path,b);
+if(n===c[2].length){const cert=document.createElement("button");cert.className="secondary";cert.textContent="Certificado";cert.onclick=()=>{const a=document.createElement("a");const url=URL.createObjectURL(new Blob(["IMPULSO DIGITAL\nConstancia educativa no oficial\nCurso completado: "+c[0]+"\nFecha: "+new Date().toLocaleDateString("es-CO")],{type:"text/plain"}));a.href=url;a.download="constancia.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};el.append(cert)}
+$("courses").append(el);
+const world=document.createElement("button");world.className="world";world.style.setProperty("--glow",["#38bdf8","#a78bfa","#34d399","#fbbf24","#fb7185","#60a5fa","#e879f9","#4ade80","#22d3ee","#f59e0b"][i%10]);
+world.innerHTML='<span class="island"><span class="tower"></span><span class="monument">'+["▣","⌘","⬡","A","∑","✧","◈","▦","&lt;/&gt;","$"][i%10]+'</span><span class="terrain"></span></span><strong>'+c[0]+'</strong><small>'+n+' / '+c[2].length+' misiones · '+n*100+' XP</small>';
+world.onclick=()=>{el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("selected");setTimeout(()=>el.classList.remove("selected"),1500)};$("worldmap").append(world);
+
+});
+
+}
+
+function openLesson(i,j){
+const l=data[i][2][j];let step=0,lives=3;
+$("lessonTitle").textContent="Nivel "+(j+1)+" · "+l[0];
+$("tutor").onclick=()=>{$("lesson").close();$("question").value=("Explícame "+l[0]+" del curso "+data[i][0]+" con ejemplos y un ejercicio nuevo.").slice(0,2000);$("ayuda").scrollIntoView();$("question").focus()};
+function show(){
+$("content").textContent=l[1]+" · "+"❤️".repeat(lives)+" · "+(step+1)+"/3";
+$("feedback").textContent="";$("answers").replaceChildren();
+$("quiz").textContent=step===0?l[2]:step===1?"Verdadero o falso: "+l[4]+" es la respuesta correcta a la pregunta anterior.":"Escribe la respuesta correcta: "+l[2];
+function check(ok){if(!ok){lives--;if(!lives){$("content").textContent="Sin vidas";$("feedback").textContent="Repasa la explicación e inténtalo otra vez.";$("answers").replaceChildren();const b=document.createElement("button");b.textContent="Reintentar";b.onclick=()=>openLesson(i,j);$("answers").append(b)}else{$("content").textContent=l[1]+" · "+"❤️".repeat(lives);$("feedback").textContent="Intenta de nuevo."}return}
+step++;if(step<3){show();return}
+if(!done.includes(i+":"+j))done.push(i+":"+j);recordDay();try{localStorage.setItem("impulso-progress",JSON.stringify(done))}catch{}render();$("feedback").textContent="¡Nivel completado! +100 XP si es tu primera vez.";$("answers").replaceChildren();const next=document.createElement("button");next.textContent=j+1<data[i][2].length?"Siguiente nivel":"Volver a cursos";next.onclick=()=>j+1<data[i][2].length?openLesson(i,j+1):$("lesson").close();$("answers").append(next)}
+if(step<2){const opts=step===0?[l[3],l[4]]:["Verdadero","Falso"];if(Math.random()<.5)opts.reverse();opts.forEach(v=>{const b=document.createElement("button");b.className="secondary";b.textContent=v;b.onclick=()=>check(v===(step===0?l[3]:"Falso"));$("answers").append(b)})}else{const form=document.createElement("form"),input=document.createElement("input"),b=document.createElement("button");input.required=true;input.placeholder="Tu respuesta";input.setAttribute("aria-label","Tu respuesta");b.textContent="Comprobar";form.append(input,b);form.onsubmit=e=>{e.preventDefault();const norm=x=>x.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");check(norm(input.value)===norm(l[3]))};$("answers").append(form)}
+}show();if(!$("lesson").open)$("lesson").showModal();
+}
+$("close").onclick = ()=>$("lesson").close();
+
+$("theme").onclick = ()=>document.body.classList.toggle("light");
+
+let token = "";
+let widgetId = null;
+let busy = false;
+
+const sendButton = $("chat").querySelector("button");
+
+function sync(){
+sendButton.disabled = busy || !token;
+}
+
+window.initTurnstile = ()=>{
+
+widgetId = turnstile.render("#verification",{
+
+sitekey:"0x4AAAAAAGb7TvinmjraTke9",
+
+action:"chat",
+
+theme:"auto",
+
+callback:t=>{
+token=t;
+$("verifyStatus").textContent="Verificación lista.";
+sync();
+},
+
+"expired-callback":()=>{
+token="";
+sync();
+$("verifyStatus").textContent="Renovando verificación...";
+if(widgetId!==null) turnstile.reset(widgetId);
+},
+
+"error-callback":()=>{
+token="";
+sync();
+$("verifyStatus").textContent="No se pudo verificar. Recarga la página.";
+}
+
+});
+
+};
+
+let history = [];
+
+try{
+
+const saved = JSON.parse(
+localStorage.getItem("impulso-chat-v33") || "[]"
+);
+
+if(Array.isArray(saved)){
+history = saved.filter(x=>
+x &&
+["user","model"].includes(x.role) &&
+typeof x.text==="string"
+).slice(-40);
+}
+
+}catch{}
+
+if(history.length%2 ||
+history.some((x,i)=>x.role!==(i%2?"model":"user"))){
+history=[];
+}
+
+function saveChat(){
+
+try{
+localStorage.setItem(
+"impulso-chat-v33",
+JSON.stringify(history)
+);
+}catch{}
+
+}
+
+function inline(el,text){
+
+for(const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g)){
+
+let tag =
+part.startsWith("**") && part.endsWith("**")
+? "strong"
+: part.startsWith("`") && part.endsWith("`")
+? "code"
+: part.startsWith("*") && part.endsWith("*")
+? "em"
+: null;
+
+if(tag){
+
+let n = document.createElement(tag);
+
+n.textContent = part.slice(
+tag==="strong"?2:1,
+tag==="strong"?-2:-1
+);
+
+el.append(n);
+
+}else{
+
+el.append(document.createTextNode(part));
+
+}
+
+}
+
+}
+
+function format(el,text){
+
+el.replaceChildren();
+
+let pre = null;
+
+for(const line of text.split("\n")){
+
+if(line.startsWith("```")){
+
+if(pre){
+pre=null;
+}else{
+pre=document.createElement("pre");
+el.append(pre);
+}
+
+continue;
+
+}
+
+if(pre){
+pre.textContent+=line+"\n";
+continue;
+}
+
+let h = line.match(/^#{1,6}\s+(.*)$/);
+
+let n = document.createElement(h?"h4":"p");
+
+inline(n,h?h[1]:line.replace(/^\s*[-*]\s+/,"• "));
+
+el.append(n);
+
+}
+
+}
+
+function add(who,text){
+
+let p = document.createElement("div");
+
+p.className = "bubble "+who;
+
+p.textContent = text;
+
+$("reply").append(p);
+
+$("reply").scrollTop = $("reply").scrollHeight;
+
+return p;
+
+}
+
+function showAnswer(p,text){
+
+format(p,text);
+
+let c = document.createElement("button");
+
+c.type = "button";
+
+c.className = "secondary copy";
+
+c.textContent = "Copiar respuesta";
+
+c.onclick = async ()=>{
+
+try{
+await navigator.clipboard.writeText(text);
+c.textContent="Copiado";
+}catch{
+c.textContent="No se pudo copiar";
+}
+
+};
+
+p.append(c);
+
+}
+
+function restore(){
+
+$("reply").replaceChildren();
+
+add("ai","¡Hola! Soy Impulso IA. ¿Qué quieres aprender hoy?");
+
+for(const x of history){
+
+let p = add(
+x.role==="user"?"user":"ai",
+x.text
+);
+
+if(x.role==="model"){
+showAnswer(p,x.text);
+}
+
+}
+
+}
+
+restore();
+
+$("newChat").onclick = ()=>{
+
+if(busy) return;
+
+if(history.length &&
+!confirm("¿Borrar la conversación guardada?")){
+return;
+}
+
+history=[];
+
+saveChat();
+
+restore();
+
+};
+
+$("chat").onsubmit = async e=>{
+
+e.preventDefault();
+
+const input = $("question");
+
+const q = input.value.trim();
+
+if(!q || sendButton.disabled || !token){
+return;
+}
+
+const currentToken = token;
+
+token="";
+
+busy=true;
+
+sync();
+
+$("newChat").disabled=true;
+
+add("user",q);
+
+input.value="";
+
+let p = add("ai","Impulso IA está pensando...");
+
+p.classList.add("thinking");
+
+try{
+
+const response = await fetch(
+
+"https://impulso-digital-ia.daviangelcaraball.workers.dev",
+
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+mensaje:q,
+
+token:currentToken,
+
+historial:history.slice(-6).map(x=>({
+
+role:x.role,
+
+text:x.text.slice(0,2000)
+
+}))
+
+}),
+
+signal:AbortSignal.timeout(30000)
+
+}
+
+);
+
+const d = await response.json();
+
+if(response.ok && typeof d.respuesta==="string"){
+
+showAnswer(p,d.respuesta);
+
+history.push(
+{role:"user",text:q},
+{role:"model",text:d.respuesta}
+);
+
+history=history.slice(-40);
+
+saveChat();
+
+}else{
+
+p.textContent=d.error || "No se pudo responder.";
+
+input.value=q;
+
+}
+
+}catch{
+
+p.textContent="No se pudo conectar. Intenta nuevamente.";
+
+input.value=q;
+
+}finally{
+
+p.classList.remove("thinking");
+
+busy=false;
+
+$("newChat").disabled=false;
+
+sync();
+
+if(widgetId!==null){
+turnstile.reset(widgetId);
+}
+
+input.focus();
+
+$("reply").scrollTop=$("reply").scrollHeight;
+
+}
+
+};
+
+$("visual").onpointermove = e=>{
+
+if(e.pointerType==="touch") return;
+
+let r=$("visual").getBoundingClientRect();
+
+$("screen").style.transform =
+`rotateY(${(e.clientX-r.left-r.width/2)/r.width*30}deg)
+rotateX(${-(e.clientY-r.top-r.height/2)/r.height*20}deg)`;
+
+};
+
+$("visual").onpointerleave = ()=>{
+$("screen").style.transform="";
+};
+
+render();
+
+</script>
+
+<script
+src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initTurnstile&render=explicit"
+async defer>
+</script>
+
+</body>
+</html>
